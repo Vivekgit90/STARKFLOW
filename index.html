@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Starkflow — AI automation agency in Haridwar, Uttarakhand for clinics, coaching institutes, hotels and real estate. Automate Smarter. Grow Faster." />
+<link rel="icon" href="data:," />
+<title>Starkflow — Automate Smarter. Grow Faster.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4f7f8;
+    --surface:#ffffff;
+    --surface-2:#eaf1f2;
+    --ink:#10212e;
+    --ink-2:#3d5566;
+    --muted:#647b8a;
+    --line:#d7e2e6;
+    --accent:#087f6e;
+    --accent-ink:#ffffff;
+    --accent-soft:#dff2ee;
+    --amber:#d98a1f;
+    --hero-bg:#0d1f2d;
+    --hero-ink:#f2f7f8;
+    --hero-muted:#a9bfca;
+    --hero-line:#274355;
+    --shadow:0 18px 45px rgba(13,31,45,.12);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a151e;
+      --surface:#111f2a;
+      --surface-2:#162936;
+      --ink:#edf4f6;
+      --ink-2:#c3d3db;
+      --muted:#93a9b5;
+      --line:#243a49;
+      --accent:#2ec4a6;
+      --accent-ink:#06231d;
+      --accent-soft:#123a34;
+      --amber:#f0aa4a;
+      --hero-bg:#08131c;
+      --hero-ink:#f2f7f8;
+      --hero-muted:#a9bfca;
+      --hero-line:#223a4a;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.12;letter-spacing:-.02em;margin:0}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:16px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Sora",sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;padding:8px 0}
+  .brand .mark{width:32px;height:32px;flex:none}
+  .brand em{font-style:normal;color:var(--accent)}
+  .nav-links{display:none;margin-left:auto;align-items:center;gap:6px}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink-2);padding:10px 12px;border-radius:10px}
+  .nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+  .nav-cta{margin-left:auto}
+  @media(min-width:820px){.nav-links{display:flex}.nav-cta{margin-left:8px}}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:48px;padding:12px 22px;border-radius:999px;
+    font-weight:800;font-size:1rem;text-decoration:none;border:1px solid transparent;
+    transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{filter:brightness(1.07)}
+  .btn-small{min-height:42px;padding:9px 18px;font-size:.95rem}
+  .btn-ghost{background:transparent;color:var(--hero-ink);border-color:var(--hero-line)}
+  .btn-ghost:hover{border-color:var(--hero-muted)}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-outline:hover{border-color:var(--muted)}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--hero-bg);color:var(--hero-ink);overflow:hidden;position:relative}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(560px 320px at 88% -10%,rgba(46,196,166,.20),transparent 65%),
+      radial-gradient(420px 260px at -10% 110%,rgba(217,138,31,.14),transparent 65%);
+  }
+  .hero-grid{position:relative;display:grid;gap:40px;padding:52px 0 56px}
+  @media(min-width:960px){
+    .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;padding:76px 0 84px;gap:56px}
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:#7fe3cd;
+    border:1px solid var(--hero-line);border-radius:999px;padding:7px 14px;margin-bottom:22px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#2ec4a6;flex:none}
+  .hero h1{font-size:clamp(2.15rem,6vw,3.6rem);font-weight:800}
+  .hero h1 .hl{color:#2ec4a6}
+  .tagline{font-family:"Sora",sans-serif;font-weight:700;font-size:1.05rem;color:var(--amber);margin-top:16px;letter-spacing:.01em}
+  .hero-sub{color:var(--hero-muted);font-size:1.08rem;margin-top:12px;max-width:34rem}
+  .hero-sub strong{color:var(--hero-ink)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .hero-note{margin-top:16px;font-size:.92rem;color:var(--hero-muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+  .hero-note span{display:inline-flex;align-items:center;gap:7px}
+  .hero-note svg{flex:none}
+
+  /* Flow demo card */
+  .flow-card{
+    background:color-mix(in srgb,var(--hero-bg) 72%,#ffffff 6%);
+    border:1px solid var(--hero-line);border-radius:22px;
+    padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);
+  }
+  .flow-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .flow-head .mono{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--hero-muted)}
+  .live{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:#7fe3cd}
+  .live i{width:8px;height:8px;border-radius:50%;background:#2ec4a6;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .sector-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(255,255,255,.05);border:1px solid var(--hero-line);border-radius:14px;padding:5px;margin-bottom:18px}
+  .sector-tabs button{
+    appearance:none;border:0;background:transparent;color:var(--hero-muted);
+    font:inherit;font-weight:700;font-size:.86rem;min-height:40px;border-radius:10px;cursor:pointer;padding:8px 4px;
+  }
+  .sector-tabs button[aria-selected="true"]{background:#2ec4a6;color:#06231d}
+  .flow-steps{list-style:none;margin:0;padding:0;position:relative}
+  .flow-steps::before{content:"";position:absolute;left:15px;top:18px;bottom:18px;width:2px;background:linear-gradient(#2ec4a6,var(--hero-line))}
+  .flow-steps li{position:relative;display:flex;gap:14px;padding:9px 0}
+  .step-dot{
+    width:32px;height:32px;flex:none;border-radius:50%;z-index:1;
+    display:grid;place-items:center;background:var(--hero-bg);
+    border:2px solid #2ec4a6;color:#7fe3cd;
+    font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;
+  }
+  .step-body{min-width:0}
+  .step-when{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-weight:600}
+  .step-text{font-size:.97rem;color:var(--hero-ink);line-height:1.45}
+  .step-text .quote{color:var(--hero-muted);font-style:italic}
+  .flow-foot{margin-top:14px;padding-top:14px;border-top:1px dashed var(--hero-line);font-size:.86rem;color:var(--hero-muted)}
+
+  /* ---------- Sections ---------- */
+  section{padding:60px 0}
+  @media(min-width:820px){section{padding:84px 0}}
+  .sec-label{font-family:"IBM Plex Mono",monospace;font-size:.76rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .sec-title{font-size:clamp(1.7rem,4.4vw,2.5rem);font-weight:800;max-width:22ch}
+  .sec-sub{color:var(--ink-2);margin-top:14px;max-width:42rem;font-size:1.05rem}
+
+  /* Who we help */
+  .sectors{display:grid;gap:14px;margin-top:36px}
+  @media(min-width:700px){.sectors{grid-template-columns:1fr 1fr}}
+  @media(min-width:1020px){.sectors{grid-template-columns:repeat(4,1fr)}}
+  .sector{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%;
+    transition:border-color .15s ease,transform .15s ease;
+  }
+  .sector:hover{border-color:var(--accent)}
+  .sector:active{transform:scale(.99)}
+  .sector .ic{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);margin-bottom:14px}
+  .sector h3{font-size:1.08rem;margin-bottom:6px}
+  .sector p{color:var(--ink-2);font-size:.95rem;line-height:1.55}
+  .sector .see{display:inline-block;margin-top:12px;font-weight:800;font-size:.88rem;color:var(--accent)}
+
+  /* Services */
+  .services-sec{background:var(--surface);border-block:1px solid var(--line)}
+  .service-list{margin-top:40px;border-top:1px solid var(--line)}
+  .service{
+    display:grid;gap:6px;padding:26px 2px;border-bottom:1px solid var(--line);
+  }
+  @media(min-width:820px){
+    .service{grid-template-columns:72px 1fr 1.2fr;gap:24px;align-items:start;padding:30px 2px}
+  }
+  .service .num{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent);font-size:.95rem;padding-top:4px}
+  .service h3{font-size:1.22rem}
+  .service p{color:var(--ink-2)}
+  .service p strong{color:var(--ink)}
+  .compliance{
+    margin-top:32px;display:flex;gap:16px;align-items:flex-start;
+    background:var(--accent-soft);border-radius:var(--radius);padding:22px;
+  }
+  .compliance .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--surface);display:grid;place-items:center;color:var(--accent)}
+  .compliance h3{font-size:1.05rem;margin-bottom:4px}
+  .compliance p{color:var(--ink-2);font-size:.98rem}
+  .compliance p strong{color:var(--ink)}
+
+  /* Work running */
+  .work-grid{display:grid;gap:14px;margin-top:36px}
+  @media(min-width:820px){.work-grid{grid-template-columns:1fr 1fr}}
+  .work-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .work-badge{
+    display:inline-flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;
+    font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:6px 12px;margin-bottom:16px;
+  }
+  .work-badge i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .work-card h3{font-size:1.25rem;margin-bottom:8px}
+  .work-card p{color:var(--ink-2)}
+  .work-card .for{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);font-size:.93rem;color:var(--muted)}
+  .work-card .for strong{color:var(--ink-2)}
+
+  /* Process */
+  .process-sec{background:var(--hero-bg);color:var(--hero-ink)}
+  .process-sec .sec-label{color:#7fe3cd}
+  .process-sec .sec-sub{color:var(--hero-muted)}
+  .steps{display:grid;gap:14px;margin-top:40px}
+  @media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .pstep{border:1px solid var(--hero-line);border-radius:var(--radius);padding:26px;background:rgba(255,255,255,.03)}
+  .pstep .big-num{font-family:"Sora",sans-serif;font-size:2.6rem;font-weight:800;color:transparent;-webkit-text-stroke:1.5px #2ec4a6;line-height:1;margin-bottom:16px}
+  .pstep h3{font-size:1.15rem;margin-bottom:8px}
+  .pstep p{color:var(--hero-muted);font-size:.98rem}
+  .pstep p strong{color:var(--hero-ink)}
+
+  /* Honest note + FAQ */
+  .honest-grid{display:grid;gap:36px}
+  @media(min-width:960px){.honest-grid{grid-template-columns:1fr 1fr;gap:56px}}
+  .honest-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
+  .honest-list li{display:flex;gap:12px;align-items:flex-start;color:var(--ink-2)}
+  .honest-list svg{flex:none;margin-top:4px;color:var(--accent)}
+  .honest-list strong{color:var(--ink)}
+  .faq{display:grid;gap:10px;align-content:start}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+  .faq summary{
+    cursor:pointer;font-weight:700;padding:16px 20px;min-height:52px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .plus{flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-weight:800;color:var(--accent);transition:transform .2s ease}
+  .faq details[open] summary .plus{transform:rotate(45deg)}
+  .faq .answer{padding:0 20px 18px;color:var(--ink-2);font-size:.98rem}
+
+  /* Final CTA */
+  .cta-sec{padding-top:0}
+  .cta-box{
+    background:var(--hero-bg);color:var(--hero-ink);border-radius:26px;
+    padding:44px 26px;text-align:center;position:relative;overflow:hidden;
+  }
+  .cta-box::before{content:"";position:absolute;inset:0;background:radial-gradient(480px 240px at 50% -20%,rgba(46,196,166,.25),transparent 65%);pointer-events:none}
+  .cta-box > *{position:relative}
+  .cta-box h2{font-size:clamp(1.7rem,5vw,2.6rem);font-weight:800;max-width:24ch;margin-inline:auto}
+  .cta-box p{color:var(--hero-muted);margin:16px auto 0;max-width:36rem}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+  .cta-mail{margin-top:18px;font-size:.95rem;color:var(--hero-muted)}
+  .cta-mail a{color:#7fe3cd;font-weight:700;text-decoration:none;padding:8px 4px;display:inline-block}
+  .cta-mail a:hover{text-decoration:underline}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 44px}
+  .foot{display:grid;gap:20px}
+  @media(min-width:820px){.foot{grid-template-columns:1.2fr 1fr 1fr}}
+  .foot .brand{padding:0}
+  .foot p{color:var(--muted);font-size:.94rem;margin-top:8px;max-width:30rem}
+  .foot h4{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .foot ul a,.foot ul span{color:var(--ink-2);text-decoration:none;font-size:.96rem;display:inline-block;padding:6px 0}
+  .foot ul a:hover{color:var(--accent)}
+  .foot-base{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Starkflow home">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#0d1f2d"/>
+        <path d="M9 26c6 0 6-12 12-12" stroke="#2ec4a6" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M19 26c6 0 6-12 12-12" stroke="#d98a1f" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+        <circle cx="9" cy="26" r="3" fill="#f2f7f8"/>
+        <circle cx="31" cy="14" r="3" fill="#f2f7f8"/>
+      </svg>
+      <span>Stark<em>flow</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#who">Who we help</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work running</a>
+      <a href="#process">How it works</a>
+    </nav>
+    <a class="btn btn-primary btn-small nav-cta" href="mailto:vivekkichmiche@gmail.com?subject=Free%20demo%20request%20%E2%80%94%20Starkflow&amp;body=Namaste%20Team%20Starkflow%2C%0A%0AI%27d%20like%20a%20free%20personalised%20demo%20for%20my%20business.%0A%0ABusiness%20name%3A%0ABusiness%20type%20(clinic%20%2F%20coaching%20%2F%20hotel%20%2F%20real%20estate)%3A%0ACity%3A%0A%0AThank%20you.">Get your free demo</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> AI automation agency · Haridwar, Uttarakhand</span>
+        <h1>Every enquiry answered. Every booking <span class="hl">followed up.</span></h1>
+        <p class="tagline">Automate Smarter. Grow Faster.</p>
+        <p class="hero-sub">
+          Namaste — we are <strong>Starkflow</strong>. We build AI automation for
+          <strong>clinics, coaching institutes, hotels and real estate</strong> businesses,
+          so no enquiry waits for office hours and no interested customer quietly slips away.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:vivekkichmiche@gmail.com?subject=Free%20demo%20request%20%E2%80%94%20Starkflow&amp;body=Namaste%20Team%20Starkflow%2C%0A%0AI%27d%20like%20a%20free%20personalised%20demo%20for%20my%20business.%0A%0ABusiness%20name%3A%0ABusiness%20type%20(clinic%20%2F%20coaching%20%2F%20hotel%20%2F%20real%20estate)%3A%0ACity%3A%0A%0AThank%20you.">
+            Get your free demo
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#process">See how it works</a>
+        </div>
+        <div class="hero-note">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#2ec4a6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Free 2-minute personalised demo</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#2ec4a6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> No commitment</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="#2ec4a6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Judge the work first</span>
+        </div>
+      </div>
+
+      <div class="flow-card" aria-label="Example automation flow">
+        <div class="flow-head">
+          <span class="mono">Example flow</span>
+          <span class="live"><i></i> Runs day &amp; night</span>
+        </div>
+        <div class="sector-tabs" role="tablist" aria-label="Choose your business type">
+          <button type="button" role="tab" aria-selected="true" data-sector="clinic">Clinic</button>
+          <button type="button" role="tab" aria-selected="false" data-sector="coaching">Coaching</button>
+          <button type="button" role="tab" aria-selected="false" data-sector="hotel">Hotel</button>
+          <button type="button" role="tab" aria-selected="false" data-sector="realestate">Real estate</button>
+        </div>
+        <ol class="flow-steps" id="flowSteps"></ol>
+        <p class="flow-foot">An illustration of how a flow can work for your business — your free demo is built around your actual services, timings and words.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHO WE HELP -->
+  <section id="who">
+    <div class="wrap">
+      <p class="sec-label">Who we help</p>
+      <h2 class="sec-title">Built for businesses where a missed reply means a missed customer</h2>
+      <p class="sec-sub">If your day runs on enquiries, appointments and follow-ups, automation quietly does the chasing — so your team can focus on the people in front of them.</p>
+
+      <div class="sectors">
+        <button type="button" class="sector" data-jump="clinic">
+          <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <h3>Clinics &amp; hospitals</h3>
+          <p>Appointment enquiries answered instantly, bookings confirmed, and reminders sent before the visit — fewer empty slots, fewer no-shows.</p>
+          <span class="see">See the clinic flow ↑</span>
+        </button>
+        <button type="button" class="sector" data-jump="coaching">
+          <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M4 18V5.5M20 18H6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+          <h3>Coaching institutes</h3>
+          <p>Admission enquiries replied to at once, demo classes booked with confirmations, and parents followed up politely until they decide.</p>
+          <span class="see">See the coaching flow ↑</span>
+        </button>
+        <button type="button" class="sector" data-jump="hotel">
+          <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15M4 21h16M16 10h2a2 2 0 0 1 2 2v9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 8h4M8 12h4M8 16h4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></span>
+          <h3>Hotels</h3>
+          <p>Room enquiries answered even at midnight, bookings confirmed in writing, and guests reminded before check-in — no enquiry left hanging.</p>
+          <span class="see">See the hotel flow ↑</span>
+        </button>
+        <button type="button" class="sector" data-jump="realestate">
+          <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 11 8-7 8 7M6 9.5V20h12V9.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 20v-5h4v5" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg></span>
+          <h3>Real estate</h3>
+          <p>Property enquiries captured the moment they arrive, site visits booked and confirmed, and every lead followed up until it answers.</p>
+          <span class="see">See the real estate flow ↑</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-sec" id="services">
+    <div class="wrap">
+      <p class="sec-label">What we build</p>
+      <h2 class="sec-title">Automation that handles the follow-up, so you don't have to</h2>
+      <p class="sec-sub">Every system is built on <strong>n8n</strong>, a proven automation platform, and shaped around how your business already works — your services, your timings, your tone.</p>
+
+      <div class="service-list">
+        <article class="service">
+          <span class="num">01</span>
+          <h3>Instant enquiry replies</h3>
+          <p>When someone asks about an appointment, admission, room or property, they get a helpful reply <strong>right away — no enquiry waits for office hours</strong>, weekends or a free moment at the front desk.</p>
+        </article>
+        <article class="service">
+          <span class="num">02</span>
+          <h3>Booking with confirmations</h3>
+          <p>Appointments and admissions are booked in the same conversation, and the customer receives a <strong>clear confirmation</strong> they can rely on — date, time and what to bring.</p>
+        </article>
+        <article class="service">
+          <span class="num">03</span>
+          <h3>Reminders &amp; follow-ups</h3>
+          <p>Gentle reminders before the appointment, class or check-in, and a polite follow-up after — <strong>reducing no-shows</strong> and bringing back people who meant to come.</p>
+        </article>
+        <article class="service">
+          <span class="num">04</span>
+          <h3>Lead follow-up sequences</h3>
+          <p>Most enquiries don't convert on the first message. A planned sequence of follow-ups keeps the conversation alive <strong>until the customer replies or clearly says no</strong> — and a “no” is always respected.</p>
+        </article>
+        <article class="service">
+          <span class="num">05</span>
+          <h3>WhatsApp, done properly</h3>
+          <p>WhatsApp automation runs only through the <strong>official WhatsApp Business API</strong>, with the customer's opt-in. Your number stays safe and your customers are never spammed.</p>
+        </article>
+      </div>
+
+      <div class="compliance">
+        <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.5 3 7.7 7 9.3 4-1.6 7-4.8 7-9.3V5.8L12 3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="m9 11.8 2.2 2.2L15.5 9.7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div>
+          <h3>Our promise on messaging</h3>
+          <p>We work <strong>only through the official WhatsApp Business API with customer opt-in</strong> — <strong>never cold messaging</strong>, never bulk blasts to people who didn't ask. Automation should build trust in your business, not risk it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK RUNNING -->
+  <section id="work">
+    <div class="wrap">
+      <p class="sec-label">Work already running</p>
+      <h2 class="sec-title">Not just ideas — systems running in a real institute today</h2>
+      <p class="sec-sub">We are a new agency, and we'd rather show you working systems than make big claims. Here is what is already live:</p>
+
+      <div class="work-grid">
+        <article class="work-card">
+          <span class="work-badge"><i></i> Live · Daily since Oct 2026</span>
+          <h3>Quiz-automation system</h3>
+          <p>A live system for a Class 9–10 coaching institute that turns the institute's own PDFs into scheduled quizzes and delivers them to students automatically, every day.</p>
+          <p class="for">Running for: <strong>a Class 9–10 coaching institute</strong></p>
+        </article>
+        <article class="work-card">
+          <span class="work-badge"><i></i> Live</span>
+          <h3>YouTube SEO automation bot</h3>
+          <p>A bot for the same institute that prepares search-optimised titles, descriptions and tags for their YouTube videos, so teachers can publish without spending hours on metadata.</p>
+          <p class="for">Running for: <strong>the same coaching institute</strong></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process-sec" id="process">
+    <div class="wrap">
+      <p class="sec-label">How it works</p>
+      <h2 class="sec-title">See it working for your business before you decide anything</h2>
+      <p class="sec-sub">No long sales calls, no pressure. Three simple steps:</p>
+
+      <div class="steps">
+        <article class="pstep">
+          <div class="big-num">1</div>
+          <h3>Free 2-minute demo</h3>
+          <p>We build a <strong>free, personalised demo</strong> around your business — your services, your timings, your customers' questions — and send it to you to watch.</p>
+        </article>
+        <article class="pstep">
+          <div class="big-num">2</div>
+          <h3>Judge the work</h3>
+          <p>Watch it, share it with your team, ask us anything. There is <strong>no commitment</strong> at this stage — if it doesn't impress you, we part as friends.</p>
+        </article>
+        <article class="pstep">
+          <div class="big-num">3</div>
+          <h3>Then we talk details</h3>
+          <p>Only if you like what you see do we discuss <strong>setup, timeline and pricing</strong> — clearly, in writing, before any work begins.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HONEST NOTE + FAQ -->
+  <section id="about">
+    <div class="wrap honest-grid">
+      <div>
+        <p class="sec-label">Straight talk</p>
+        <h2 class="sec-title">A new agency, honest about it</h2>
+        <p class="sec-sub">We would rather earn your trust with working demos than with a fancy office and big words.</p>
+        <ul class="honest-list">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>Based in Haridwar, Uttarakhand</strong> — a small, focused team, not a call centre.</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>No formal office address yet.</strong> We are new, and we say so plainly instead of printing an address we don't have.</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>Free personalised demo first</strong> — you judge the actual work before any commitment.</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>Official channels only</strong> — WhatsApp through the official Business API with opt-in, never cold messaging.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="faq" aria-label="Common questions">
+        <details>
+          <summary>What exactly is the free demo?<span class="plus">+</span></summary>
+          <p class="answer">A short, 2-minute personalised demo showing how automation would handle enquiries, bookings and follow-ups for your specific business. It is free, and watching it commits you to nothing.</p>
+        </details>
+        <details>
+          <summary>Will this spam my customers on WhatsApp?<span class="plus">+</span></summary>
+          <p class="answer">No. We use only the official WhatsApp Business API with customer opt-in, and we never do cold messaging. Messages go to people who enquired or booked — the way a good front desk would follow up.</p>
+        </details>
+        <details>
+          <summary>What is it built on?<span class="plus">+</span></summary>
+          <p class="answer">Our systems are built on n8n, a proven automation platform, connected to the tools your business already uses. The setup is shaped around your existing way of working.</p>
+        </details>
+        <details>
+          <summary>When do we discuss pricing?<span class="plus">+</span></summary>
+          <p class="answer">Only after you have seen your free demo and liked it. Then we discuss setup, timeline and pricing clearly, before any work begins — no surprises later.</p>
+        </details>
+        <details>
+          <summary>How do I get started?<span class="plus">+</span></summary>
+          <p class="answer">Just email us at <a href="mailto:vivekkichmiche@gmail.com?subject=Free%20demo%20request%20%E2%80%94%20Starkflow">vivekkichmiche@gmail.com</a> with your business name, type and city. We will reply with your personalised demo.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-sec">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>See what Starkflow can do for your business — free</h2>
+        <p>Tell us a little about your clinic, institute, hotel or real estate business, and we will send you a personalised 2-minute demo. No commitment, no pressure.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="mailto:vivekkichmiche@gmail.com?subject=Free%20demo%20request%20%E2%80%94%20Starkflow&amp;body=Namaste%20Team%20Starkflow%2C%0A%0AI%27d%20like%20a%20free%20personalised%20demo%20for%20my%20business.%0A%0ABusiness%20name%3A%0ABusiness%20type%20(clinic%20%2F%20coaching%20%2F%20hotel%20%2F%20real%20estate)%3A%0ACity%3A%0A%0AThank%20you.">
+            Get your free demo
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <p class="cta-mail">Or write to us directly at <a href="mailto:vivekkichmiche@gmail.com">vivekkichmiche@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top" aria-label="Starkflow home">
+          <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#0d1f2d"/>
+            <path d="M9 26c6 0 6-12 12-12" stroke="#2ec4a6" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M19 26c6 0 6-12 12-12" stroke="#d98a1f" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+            <circle cx="9" cy="26" r="3" fill="#f2f7f8"/>
+            <circle cx="31" cy="14" r="3" fill="#f2f7f8"/>
+          </svg>
+          <span>Stark<em>flow</em></span>
+        </a>
+        <p>AI automation agency for clinics, coaching institutes, hotels and real estate. Automate Smarter. Grow Faster.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#who">Who we help</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Work already running</a></li>
+          <li><a href="#process">How it works</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><span>Team Starkflow</span></li>
+          <li><span>Haridwar, Uttarakhand</span></li>
+          <li><a href="mailto:vivekkichmiche@gmail.com">vivekkichmiche@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Starkflow. All rights reserved.</span>
+      <span>Haridwar, Uttarakhand, India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var FLOWS = {
+    clinic: [
+      { when: "9:42 PM · Enquiry arrives", text: "<span class=\"quote\">“Doctor sahab kal milenge kya? Appointment chahiye.”</span>" },
+      { when: "Instantly · Reply sent", text: "A warm reply with available timings — even though the clinic is closed for the day." },
+      { when: "Booked · Confirmation", text: "Appointment booked in the same chat, with a clear confirmation for the patient." },
+      { when: "Before the visit · Reminder", text: "A gentle reminder so the patient actually shows up — fewer empty slots." }
+    ],
+    coaching: [
+      { when: "8:15 PM · Enquiry arrives", text: "<span class=\"quote\">“Class 10 ke liye admission open hai? Fees aur timing bata dijiye.”</span>" },
+      { when: "Instantly · Reply sent", text: "Course, batch timings and next steps answered right away — no waiting till morning." },
+      { when: "Booked · Confirmation", text: "A demo class booked with confirmation sent to the parent." },
+      { when: "After the demo · Follow-up", text: "A polite follow-up sequence until the family decides — and a “no” is respected." }
+    ],
+    hotel: [
+      { when: "11:30 PM · Enquiry arrives", text: "<span class=\"quote\">“Kal ke liye ek double room available hai? Tariff kya hoga?”</span>" },
+      { when: "Instantly · Reply sent", text: "Availability and details answered at midnight, while the front desk rests." },
+      { when: "Booked · Confirmation", text: "Booking confirmed in writing, with check-in details the guest can rely on." },
+      { when: "Before check-in · Reminder", text: "A friendly reminder with directions — guests arrive relaxed, not confused." }
+    ],
+    realestate: [
+      { when: "7:05 PM · Enquiry arrives", text: "<span class=\"quote\">“Is plot ki details bhej dijiye, weekend par dekhna hai.”</span>" },
+      { when: "Instantly · Reply sent", text: "Property details shared immediately, while the buyer's interest is fresh." },
+      { when: "Booked · Confirmation", text: "A site visit booked and confirmed for the weekend." },
+      { when: "After the visit · Follow-up", text: "Thoughtful follow-ups keep the conversation alive until the buyer decides." }
+    ]
+  };
+
+  var stepsEl = document.getElementById("flowSteps");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".sector-tabs button"));
+
+  function renderFlow(key) {
+    var steps = FLOWS[key] || FLOWS.clinic;
+    stepsEl.innerHTML = steps.map(function (s, i) {
+      return "<li><span class=\"step-dot\">" + (i + 1) + "</span>" +
+        "<div class=\"step-body\"><div class=\"step-when\">" + s.when + "</div>" +
+        "<p class=\"step-text\">" + s.text + "</p></div></li>";
+    }).join("");
+    tabs.forEach(function (t) {
+      t.setAttribute("aria-selected", t.getAttribute("data-sector") === key ? "true" : "false");
+    });
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      renderFlow(tab.getAttribute("data-sector"));
+    });
+  });
+
+  document.querySelectorAll("[data-jump]").forEach(function (card) {
+    card.addEventListener("click", function () {
+      renderFlow(card.getAttribute("data-jump"));
+      document.getElementById("top").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  renderFlow("clinic");
+</script>
+</body>
+</html>
